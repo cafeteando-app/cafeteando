@@ -1535,8 +1535,6 @@ html:not([lang="en"]) .legal-en{display:none}
 <p data-i18n="nl.p">Cafeterías nuevas en la red, beneficios y novedades de Cafeteando. Un mail cada tanto, sin spam.</p>
 <form class="nl-form" id="nlForm" novalidate>
   <div class="nl-row">
-    <label class="nl-sr" for="nlName" data-i18n="nl.name">Tu nombre</label>
-    <input id="nlName" name="name" type="text" autocomplete="given-name" maxlength="80" placeholder="Tu nombre" data-i18n-placeholder="nl.name_ph">
     <label class="nl-sr" for="nlEmail" data-i18n="nl.email">Tu mail</label>
     <input id="nlEmail" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="200" placeholder="tu@mail.com">
     <button type="submit" class="nl-btn" data-track="newsletter_submit" data-i18n="nl.btn">Quiero novedades</button>
@@ -1556,7 +1554,7 @@ html:not([lang="en"]) .legal-en{display:none}
   var say=function(t,ok){msg.textContent=t;msg.className='nl-msg '+(ok?'ok':'err')};
   f.addEventListener('submit',function(e){
     e.preventDefault();
-    var email=(f.email.value||'').trim(), name=(f.name.value||'').trim();
+    var email=(f.email.value||'').trim(), name='';
     if(!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(email)){ say(en()?'Please check your email address.':'Revisá el mail: parece que no es válido.'); f.email.focus(); return; }
     if(!document.getElementById('nlConsent').checked){ say(en()?'Please accept to receive news.':'Para sumarte, marcá la casilla de aceptación.'); return; }
     btn.disabled=true; say(en()?'Sending…':'Enviando…',true);
