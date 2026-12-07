@@ -1043,8 +1043,15 @@ html:not([lang="en"]) .legal-en{display:none}
 .hero-welcome{display:inline-block;margin:18px 0 0;padding:8px 16px;border-radius:999px;background:rgba(250,248,244,.1);border:1px solid rgba(250,248,244,.18);font-size:14px;line-height:1.35;max-width:100%}
 .hero-copy .hero-note{margin-top:16px}
 .hero-copy .lead{margin-bottom:22px}
-@media(max-width:900px){.hero-welcome{justify-content:center}.hero-phone-wrap .phone-mockup{width:200px;height:410px}}
-@media(max-width:480px){.hero-phone-wrap .phone-mockup{width:180px;height:368px}.hero-welcome{font-size:13px;padding:8px 14px;border-radius:16px}}
+/* Teléfono del hero: el alto sale de la proporción de la captura (sin deformar ni recortar) */
+.hero .phone-mockup{height:auto;border-radius:40px}
+.hero .phone-screen{height:auto;display:block;padding-top:26px;background:#F2EEE5;border-radius:33px}
+.hero .phone-screenshot{width:100%;height:auto;object-fit:fill;display:block}
+.hero .phone-notch{top:14px;width:62px;height:15px}
+.hero .phone-screen::before{content:"9:41";position:absolute;top:8px;left:24px;font:600 10px/1 'Poppins',sans-serif;color:#2A1A12}
+.hero .phone-screen::after{content:"";position:absolute;top:8px;right:22px;width:22px;height:10px;background:linear-gradient(#2A1A12,#2A1A12) 0 100%/3px 4px no-repeat,linear-gradient(#2A1A12,#2A1A12) 5px 100%/3px 6px no-repeat,linear-gradient(#2A1A12,#2A1A12) 10px 100%/3px 8px no-repeat,linear-gradient(#2A1A12,#2A1A12) 15px 100%/3px 10px no-repeat}
+@media(max-width:900px){.hero-welcome{justify-content:center}.hero-phone-wrap .phone-mockup{width:210px}}
+@media(max-width:480px){.hero-phone-wrap .phone-mockup{width:190px}.hero-welcome{font-size:13px;padding:8px 14px;border-radius:16px}}
 /* Cafeterías adheridas */
 .adheridas{background:var(--crema-clara);padding:56px 0 48px;text-align:center;overflow:hidden}
 .adheridas .subtitle-tag{justify-content:center}
@@ -1144,7 +1151,7 @@ html:not([lang="en"]) .legal-en{display:none}
         <div class="phone-mockup">
           <div class="phone-notch"></div>
           <div class="phone-screen">
-            <img class="phone-screenshot" src="step3_map.jpg?v=1" alt="Mapa de cafeterías de la app Cafeteando">
+            <img class="phone-screenshot" src="hero_map.jpg?v=1" width="720" height="1234" alt="Mapa de cafeterías de la app Cafeteando">
           </div>
         </div>
       </div>
