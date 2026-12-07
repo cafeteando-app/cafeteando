@@ -1079,6 +1079,14 @@ html:not([lang="en"]) .legal-en{display:none}
 .nl-consent{margin-top:10px}
 .comunidad-card .nl-msg{min-height:0;margin-top:6px}
 @media(max-width:600px){.comunidad{padding:32px 0}.comunidad.novedades{padding:0 0 34px}.comunidad-card{padding:22px 18px}}
+/* Cómo funciona: el teléfono toma la proporción de las capturas (ya traen barra de estado y barra de inicio) */
+.how-phone .phone-mockup{height:auto;border-radius:40px}
+.how-phone .phone-screen{height:auto;display:block;border-radius:33px}
+.how-phone .phone-screen::before,.how-phone .phone-screen::after{content:none!important}
+.how-phone .screens{height:auto;aspect-ratio:720/1444}
+.how-phone .phone-screen img,.how-phone .screen img{transform:none!important;object-fit:cover;object-position:top center}
+.how-phone .phone-notch{top:17px;width:62px;height:15px}
+@media(max-width:900px){.step-shot{height:auto!important}.step-shot-inner{height:auto!important;aspect-ratio:720/1444}.step-shot-inner .screen img{transform:none!important}}
 /* Legales más discreto */
 #legales.legales{background:transparent;border-top:1px solid var(--tint-line);padding:26px 0 22px}
 #legales .legales-head{margin-bottom:12px}
@@ -1296,13 +1304,13 @@ html:not([lang="en"]) .legal-en{display:none}
           <div class="phone-screen">
             <div class="screens">
               <div class="screen active">
-<img class="shot-clone" src="step1_profile.jpg?v=1" alt="Pantalla de membresía de la app Cafeteando">
+<img class="shot-clone" src="step1_login.jpg?v=1" alt="Pantalla de ingreso de la app Cafeteando">
 </div>
               <div class="screen">
-<img class="shot-clone" src="step2_home.jpg?v=1" alt="Pantalla de inicio de la app Cafeteando">
+<img class="shot-clone" src="step2_home_v3.jpg?v=1" alt="Pantalla de inicio de la app Cafeteando">
 </div>
               <div class="screen">
-<img class="shot-clone" src="step3_map.jpg?v=1" alt="Mapa de cafeterías de la app Cafeteando">
+<img class="shot-clone" src="step3_map_v3.jpg?v=1" alt="Mapa de cafeterías de la app Cafeteando">
 </div>
             </div>
           </div>
