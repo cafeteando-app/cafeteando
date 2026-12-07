@@ -1168,6 +1168,9 @@ footer .ft-badges .store-badge strong{font-size:13px}
 .adh-item:hover .adh-logo{scale:1.08;box-shadow:0 16px 28px -10px rgba(42,26,18,.45),0 4px 10px rgba(42,26,18,.15)}
 }
 @media(prefers-reduced-motion:reduce){.hero-phone-wrap .phone-mockup{animation:none}.step,.faq-item,.benefit-card,.creadores-inner,.comunidad-card,.adh-logo{transition:none}}
+.adh-link{display:flex;flex-direction:column;align-items:center;width:100%;color:inherit;text-decoration:none;cursor:pointer}
+.adh-link:focus-visible{outline:2px solid var(--accent-text);outline-offset:4px;border-radius:12px}
+.adh-item:hover .adh-name{color:var(--accent-text)}
 </style>
 <style id="wa-community">.comunidad .wa-btn{margin-top:18px}</style>
 </head>
@@ -1250,7 +1253,7 @@ footer .ft-badges .store-badge strong{font-size:13px}
 <script>
 (function(){
   var sec=document.getElementById('adheridas'), track=document.getElementById('adhTrack'); if(!sec||!track) return;
-  var url='https://srovshfeycyazubjbmzk.supabase.co/rest/v1/cafes?select=name,imageUrl,neighborhood&isActive=eq.true&imageUrl=not.is.null&order=name';
+  var url='https://srovshfeycyazubjbmzk.supabase.co/rest/v1/cafes?select=name,imageUrl,neighborhood,instagram&isActive=eq.true&imageUrl=not.is.null&order=name';
   var key='sb_publishable_RHEqVxrOCzw5HU8srEKaNQ_voXEXX54';
   fetch(url,{headers:{apikey:key,Authorization:'Bearer '+key}})
     .then(function(r){ if(!r.ok) throw 0; return r.json(); })
@@ -1282,7 +1285,14 @@ footer .ft-badges .store-badge strong{font-size:13px}
         box.appendChild(img);
         var n=document.createElement('span'); n.className='adh-name'; n.textContent=c.name;
         var b=document.createElement('span'); b.className='adh-barrio'; b.textContent=c.neighborhood||'';
-        li.appendChild(box); li.appendChild(n); if(c.neighborhood) li.appendChild(b); return li;
+        var h=String(c.instagram||'').trim().replace(/^https?:\/\/(www\.)?instagram\.com\//i,'').replace(/^@/,'').replace(/[\/?#].*$/,'');
+        var wrap=li;
+        if(/^[A-Za-z0-9._]{1,30}$/.test(h)){
+          var a=document.createElement('a'); a.className='adh-link'; a.href='https://www.instagram.com/'+h+'/'; a.target='_blank'; a.rel='noopener noreferrer';
+          a.setAttribute('aria-label','Instagram de '+c.name); a.setAttribute('data-track','cafe_instagram_click'); if(dup) a.tabIndex=-1;
+          li.appendChild(a); wrap=a;
+        }
+        wrap.appendChild(box); wrap.appendChild(n); if(c.neighborhood) wrap.appendChild(b); return li;
       };
       list.forEach(function(c){ track.appendChild(item(c,false)); });
       list.forEach(function(c){ track.appendChild(item(c,true)); });
