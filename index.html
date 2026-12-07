@@ -1046,7 +1046,9 @@ html:not([lang="en"]) .legal-en{display:none}
 /* Teléfono del hero: el alto sale de la proporción de la captura (sin deformar ni recortar) */
 .hero .phone-mockup{height:auto;border-radius:40px}
 .hero .phone-screen{height:auto;display:block;padding-top:26px;background:#F2EEE5;border-radius:33px}
-.hero .phone-screenshot{width:100%;height:auto;object-fit:fill;display:block}
+.hero .phone-screenshot{width:100%;height:auto;aspect-ratio:720/1310;object-fit:cover;object-position:center top;display:block}
+.hero .phone-screen{padding-bottom:16px}
+.hero .phone-screen .phone-home{position:absolute;bottom:6px;left:50%;transform:translateX(-50%);width:34%;height:4px;border-radius:4px;background:#2A1A12;opacity:.75}
 .hero .phone-notch{top:14px;width:62px;height:15px}
 .hero .phone-screen::before{content:"9:41";position:absolute;top:8px;left:24px;font:600 10px/1 'Poppins',sans-serif;color:#2A1A12}
 .hero .phone-screen::after{content:"";position:absolute;top:8px;right:22px;width:22px;height:10px;background:linear-gradient(#2A1A12,#2A1A12) 0 100%/3px 4px no-repeat,linear-gradient(#2A1A12,#2A1A12) 5px 100%/3px 6px no-repeat,linear-gradient(#2A1A12,#2A1A12) 10px 100%/3px 8px no-repeat,linear-gradient(#2A1A12,#2A1A12) 15px 100%/3px 10px no-repeat}
@@ -1151,7 +1153,7 @@ html:not([lang="en"]) .legal-en{display:none}
         <div class="phone-mockup">
           <div class="phone-notch"></div>
           <div class="phone-screen">
-            <img class="phone-screenshot" src="hero_map.jpg?v=1" width="720" height="1234" alt="Mapa de cafeterías de la app Cafeteando">
+            <span class="phone-home" aria-hidden="true"></span><img class="phone-screenshot" src="hero_map.jpg?v=1" width="720" height="1234" alt="Mapa de cafeterías de la app Cafeteando">
           </div>
         </div>
       </div>
