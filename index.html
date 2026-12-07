@@ -1062,15 +1062,15 @@ html:not([lang="en"]) .legal-en{display:none}
 .adh-track{display:flex;gap:34px;width:max-content;list-style:none;margin:0;padding:8px 0 14px;animation:adhScroll var(--adh-dur,90s) linear infinite}
 .adh-marquee:hover .adh-track{animation-play-state:paused}
 @keyframes adhScroll{to{transform:translateX(calc(-50% - 17px))}}
-.adh-item{display:flex;flex-direction:column;align-items:center;width:140px;flex:none}
-.adh-logo{width:128px;height:92px;box-sizing:border-box;padding:8px;border-radius:18px;background:#fff;border:1px solid var(--tint-line);box-shadow:0 10px 22px -8px rgba(42,26,18,.35),0 3px 8px rgba(42,26,18,.12);display:flex;align-items:center;justify-content:center;overflow:hidden}
-.adh-logo img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;border-radius:10px}
-.adh-logo img.round{border-radius:50%}
-.adh-logo.fill{padding:0}.adh-logo.fill img{width:100%;height:100%;max-width:none;max-height:none;object-fit:cover;border-radius:0}
+.adh-item{display:flex;flex-direction:column;align-items:center;width:112px;flex:none}
+.adh-logo{width:92px;height:92px;box-sizing:border-box;border-radius:22px;background:#fff;border:1px solid var(--tint-line);box-shadow:0 10px 22px -8px rgba(42,26,18,.35),0 3px 8px rgba(42,26,18,.12);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.adh-logo img{display:block;width:100%;height:100%;object-fit:cover}
+.adh-logo.wide{padding:8px}.adh-logo.wide img{object-fit:contain}
+.adh-logo.round{padding:4px}.adh-logo.round img{border-radius:50%}
 .adh-name{margin-top:10px;font-size:13px;font-weight:600;color:var(--heading);line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .adh-barrio{font-size:12px;color:var(--text-muted);margin-top:2px}
 @media(prefers-reduced-motion:reduce){.adh-marquee{-webkit-mask-image:none;mask-image:none}.adh-track{animation:none;flex-wrap:wrap;justify-content:center;width:auto;max-width:1100px;margin:0 auto;padding:0 20px;row-gap:22px}.adh-item[aria-hidden="true"]{display:none}}
-@media(max-width:600px){.adheridas{padding:44px 0 38px}.adh-track{gap:22px}.adh-item{width:112px}.adh-logo{width:104px;height:76px;border-radius:16px;padding:6px}@keyframes adhScroll{to{transform:translateX(calc(-50% - 11px))}}}
+@media(max-width:600px){.adheridas{padding:44px 0 38px}.adh-track{gap:22px}.adh-item{width:92px}.adh-logo{width:76px;height:76px;border-radius:18px}@keyframes adhScroll{to{transform:translateX(calc(-50% - 11px))}}}
 /* Comunidad + Newsletter: diseño original, más compacto */
 .comunidad{padding:40px 0 18px}
 .comunidad.novedades{padding:0 0 44px}
@@ -1189,9 +1189,9 @@ html:not([lang="en"]) .legal-en{display:none}
       list=(list||[]).filter(function(c){ return c && c.name && /^https:\/\/srovshfeycyazubjbmzk\.supabase\.co\//.test(c.imageUrl||''); });
       if(list.length<6) return;
       for(var i=list.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=list[i]; list[i]=list[j]; list[j]=t; }
-      // Logos muy altos llenan el recuadro; logos redondos sobre fondo de color se recortan en círculo
+      // Logos anchos entran completos sobre blanco; logos redondos sobre fondo de color se recortan en círculo
       var fit=function(img,box){
-        var r=img.naturalWidth/img.naturalHeight; if(r<0.6){ box.classList.add('fill'); return; }
+        var r=img.naturalWidth/img.naturalHeight; if(r>1.3){ box.classList.add('wide'); return; }
         if(Math.abs(r-1)>0.08) return;
         var t=new Image(); t.crossOrigin='anonymous';
         t.onload=function(){ try{
@@ -1200,7 +1200,7 @@ html:not([lang="en"]) .legal-en{display:none}
           var dist=function(a,b){return Math.abs(a[0]-b[0])+Math.abs(a[1]-b[1])+Math.abs(a[2]-b[2])+Math.abs(a[3]-b[3])};
           var cs=[px(1,1),px(n-2,1),px(1,n-2),px(n-2,n-2)], ms=[px(n/2,1),px(1,n/2),px(n-2,n/2),px(n/2,n-2)];
           var same=cs.every(function(c){return dist(c,cs[0])<40}), diff=ms.filter(function(m){return dist(m,cs[0])>90}).length>=3;
-          if(same&&diff) img.classList.add('round');
+          if(same&&diff) box.classList.add('round');
         }catch(e){} };
         t.src=img.src;
       };
