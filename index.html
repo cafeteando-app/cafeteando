@@ -1145,13 +1145,11 @@ footer .ft-badges .store-badge strong{font-size:13px}
 @media(prefers-reduced-motion:reduce){.sticky-app{transition:none}}
 @media(min-width:901px){.hero{padding:104px 0 100px}.hero .hero-offer{margin:26px 0 16px}.hero .lead{margin-bottom:30px}.hero .store-badges.hero-stores{margin-bottom:26px}}
 @media(max-width:900px){.hero{padding:80px 0 72px}.hero .hero-offer{margin:22px 0 14px}.hero .lead{margin-bottom:26px}.hero .store-badges.hero-stores{margin-bottom:22px}}
-/* Final de página: fondos intercalados */
-#creadores.creadores{background:var(--crema);border-top:0}
-.comunidad-band{background:linear-gradient(155deg,var(--terracota-oscuro),var(--on-dark-bg));padding:22px 0 64px}
-.comunidad-band .comunidad{background:transparent}
-.comunidad-band .comunidad.novedades{padding-bottom:0}
+/* Final de página: Quiénes somos en marrón para cortar */
+#creadores.creadores{background:linear-gradient(155deg,var(--terracota-oscuro),var(--on-dark-bg));border-top:0;padding:64px 0}
+#creadores .creadores-inner{border-left-color:var(--terracota-claro)}
 #legales.legales{background:var(--white)}
-@media(max-width:600px){.comunidad-band{padding:12px 0 44px}}
+@media(max-width:600px){#creadores.creadores{padding:44px 0}}
 </style>
 <style id="wa-community">.comunidad .wa-btn{margin-top:18px}</style>
 </head>
@@ -1172,7 +1170,7 @@ footer .ft-badges .store-badge strong{font-size:13px}
       <li class="nav-biz-li"><a href="https://locales.somoscafeteando.com.ar" target="_blank" rel="noopener" data-track="nav_menu_comercio" data-i18n="nav.cta2" style="color:var(--terracota-claro);font-weight:700">Sumá tu cafetería</a></li>
     </ul>
     <div class="nav-right">
-      <a class="nav-cta nav-cta-app" href="#descarga" data-track="nav_cta_app" data-i18n="nav.download">Descargá la app</a>
+      <a class="nav-cta nav-cta-app" href="#suscripcion" data-track="nav_cta_app" data-i18n="nav.download">Descargá la app</a>
 <button class="util-btn" id="themeToggle" data-i18n-aria="theme.toggle.aria" aria-label="Cambiar a modo oscuro">
         <svg id="themeIcon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2.5M12 19v2.5M4.5 12H2M22 12h-2.5M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M18.4 5.6l-1.8 1.8M7.4 16.6l-1.8 1.8"/></svg>
       </button>
@@ -1614,7 +1612,6 @@ footer .ft-badges .store-badge strong{font-size:13px}
 </section>
 
 <!-- Legales + Tus datos: una sola franja compacta, dos tarjetas lado a lado -->
-<div class="comunidad-band">
 <section class="comunidad" id="comunidad">
 <div class="container">
 <div class="comunidad-card">
@@ -1646,7 +1643,6 @@ footer .ft-badges .store-badge strong{font-size:13px}
 </div>
 </div>
 </section>
-</div>
 <script>
 (function(){
   var f=document.getElementById('nlForm'); if(!f) return;
@@ -2321,7 +2317,7 @@ footer .ft-badges .store-badge strong{font-size:13px}
 <script>(function(){var m=document.querySelector('meta[name="description"]');var T={es:[document.title,m?m.content:''],en:['Cafeteando® — your active break','One specialty coffee a day in a curated network of cafés in Buenos Aires. Download the app and your first coffee is on us.']};function ap(){var l=/^en/.test(document.documentElement.lang)?'en':'es';document.title=T[l][0];if(m)m.content=T[l][1];}new MutationObserver(ap).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});ap();})();</script>
 <div class="sticky-app" id="stickyApp" aria-hidden="true">
   <p class="sticky-app-txt" data-i18n="sticky.txt">Tu primer café va por nuestra cuenta</p>
-  <a class="sticky-app-btn" id="stickyAppBtn" href="#descarga" data-loc="sticky" data-track="sticky_app_click" data-i18n="nav.download">Descargá la app</a>
+  <a class="sticky-app-btn" id="stickyAppBtn" href="#suscripcion" data-loc="sticky" data-track="sticky_app_click" data-i18n="nav.download">Descargá la app</a>
 </div>
 <script>
 (function(){
