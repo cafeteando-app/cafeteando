@@ -1276,6 +1276,8 @@ footer .ft-badges .store-badge strong{font-size:13px}
         }catch(e){} };
         t.src=img.src;
       };
+      // Instagram solo para la web, para cafés que no lo tienen cargado en su ficha (no toca la base ni el portal)
+      var IG_WEB={'benjamins new york bar and kitchen':'benjaminsnycbar','black break':'blackbreak_coffee','ruta jardín':'rutajardin.cafe'};
       var item=function(c,dup){
         var li=document.createElement('li'); li.className='adh-item'; if(dup) li.setAttribute('aria-hidden','true');
         var box=document.createElement('span'); box.className='adh-logo';
@@ -1285,7 +1287,7 @@ footer .ft-badges .store-badge strong{font-size:13px}
         box.appendChild(img);
         var n=document.createElement('span'); n.className='adh-name'; n.textContent=c.name;
         var b=document.createElement('span'); b.className='adh-barrio'; b.textContent=c.neighborhood||'';
-        var h=String(c.instagram||'').trim().replace(/^https?:\/\/(www\.)?instagram\.com\//i,'').replace(/^@/,'').replace(/[\/?#].*$/,'');
+        var h=String(c.instagram||IG_WEB[String(c.name||'').toLowerCase().replace(/[’']/g,'').trim()]||'').trim().replace(/^https?:\/\/(www\.)?instagram\.com\//i,'').replace(/^@/,'').replace(/[\/?#].*$/,'');
         var wrap=li;
         if(/^[A-Za-z0-9._]{1,30}$/.test(h)){
           var a=document.createElement('a'); a.className='adh-link'; a.href='https://www.instagram.com/'+h+'/'; a.target='_blank'; a.rel='noopener noreferrer';
