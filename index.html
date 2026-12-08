@@ -1265,6 +1265,21 @@ footer .ft-badges .store-badge strong{font-size:13px}
       list=(list||[]).filter(function(c){ return c && c.name && /^https:\/\/srovshfeycyazubjbmzk\.supabase\.co\//.test(c.imageUrl||''); });
       if(list.length<6) return;
       for(var i=list.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=list[i]; list[i]=list[j]; list[j]=t; }
+      // Sedes de una misma marca (ej. Bonafide Liniers / Bonafide Morón) repartidas a lo largo de la franja, no pegadas.
+      // La marca = primera palabra del nombre que no sea genérica. La franja es circular, así que se reparte en círculo.
+      (function(){
+        var STOP={cafe:1,'café':1,coffee:1,la:1,el:1,los:1,las:1,the:1,de:1,del:1};
+        var brand=function(c){ var w=String(c.name).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9 ]+/g,' ').split(/\s+/).filter(function(x){return x&&!STOP[x]}); return w[0]||String(c.name).toLowerCase(); };
+        var g={}; list.forEach(function(c){ var k=brand(c); (g[k]=g[k]||[]).push(c); });
+        var groups=Object.keys(g).map(function(k){return g[k]}).sort(function(a,b){return b.length-a.length});
+        if(!groups.length||groups[0].length<2) return;
+        var N=list.length, out=new Array(N);
+        groups.forEach(function(arr){
+          var k=arr.length, off=Math.floor(Math.random()*N);
+          arr.forEach(function(c,i){ var p=(off+Math.round(i*N/k))%N, tries=0; while(out[p]&&tries<N){ p=(p+1)%N; tries++; } out[p]=c; });
+        });
+        list=out;
+      })();
       // Logos anchos entran completos sobre blanco; logos redondos sobre fondo de color se recortan en círculo
       var fit=function(img,box){
         var r=img.naturalWidth/img.naturalHeight; if(r>1.3){ box.classList.add('wide'); return; }
