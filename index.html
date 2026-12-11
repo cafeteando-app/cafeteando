@@ -211,19 +211,17 @@
   .reveal { opacity: 0; transform: translateY(26px); }
 
   /* STAT CARDS (shared: hero coffee facts + comercios KPIs) — icon-free, cleaner cards */
-  /* KPI strip (Cómo funciona): una franja, divisores finos, ícono chico */
+  /* KPI strip (Cómo funciona): una franja con divisores finos */
   .kpi-strip { display: grid; grid-template-columns: repeat(3, 1fr); max-width: 760px; margin: 44px auto 0; background: var(--blanco); border-radius: 18px; box-shadow: var(--shadow-md); padding: 26px 8px; }
   .kpi { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 4px 16px; }
   .kpi + .kpi { border-left: 1px solid color-mix(in srgb, var(--terracota-claro) 45%, transparent); }
-  .kpi-ic { width: 26px; height: 26px; fill: none; stroke: var(--terracota); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; margin-bottom: 10px; }
   .kpi-num { font-family: 'Red Hat Display', sans-serif; font-weight: 800; font-size: clamp(28px, 4vw, 40px); line-height: 1; color: var(--heading); letter-spacing: -0.01em; }
   .kpi-label { margin-top: 8px; font-size: var(--fs-sm); color: var(--heading); font-weight: 600; line-height: 1.3; }
   .kpi-sub { margin-top: 2px; font-size: var(--fs-2xs); color: var(--text-muted); line-height: 1.3; }
   @media (max-width: 560px) {
     .kpi-strip { padding: 20px 2px; margin-top: 36px; border-radius: 16px; }
     .kpi { padding: 2px 6px; }
-    .kpi-ic { width: 22px; height: 22px; margin-bottom: 8px; }
-    .kpi-label { font-size: 12.5px; }
+      .kpi-label { font-size: 12.5px; }
     .kpi-sub { font-size: 11px; }
   }
   .stat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-top: 46px; }
@@ -1396,18 +1394,15 @@ footer .ft-badges .store-badge strong{font-size:13px}
 
     <div class="kpi-strip">
       <div class="kpi">
-        <svg class="kpi-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9z"/><path d="M16 10.5h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 3.5c0 1 1 1.2 1 2.2M11.5 3.5c0 1 1 1.2 1 2.2"/></svg>
         <span class="kpi-num" data-i18n="statn1.num">+35</span>
         <span class="kpi-label" data-i18n="statn1.label">cafeterías adheridas</span>
       </div>
       <div class="kpi">
-        <svg class="kpi-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg>
         <span class="kpi-num" data-i18n="statn2.num">+25</span>
         <span class="kpi-label" data-i18n="statn2.label">barrios y localidades</span>
         <span class="kpi-sub" data-i18n="statn2.sub">de CABA y GBA</span>
       </div>
       <div class="kpi">
-        <svg class="kpi-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8.5" r="3"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="16.5" cy="9.5" r="2.3"/><path d="M15.5 14.2c2.6-.3 4.5 1.3 5 4.3"/></svg>
         <span class="kpi-num" data-i18n="statn3.num">+450</span>
         <span class="kpi-label" data-i18n="statn3.label">personas registradas</span>
       </div>
