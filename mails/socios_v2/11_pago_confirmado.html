@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pago confirmado — Cafeteando</title></head>
+<body style="margin:0;padding:0;background-color:#ffffff;">
+<div style="display:none;max-height:0;overflow:hidden;">Recibimos tu pago. Tu membresía sigue activa.</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#ffffff;"><tr><td align="center">
+<table role="presentation" width="680" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:680px;">
+<tr><td align="center" style="background-color:#a96649;padding:24px 20px;"><img src="https://img.mailinblue.com/11841096/images/content_library/original/6a8c96b6b34d7279d8d03918.png" width="122" alt="Cafeteando" style="display:block;width:122px;border-radius:30px;border:0;"></td></tr>
+<tr><td align="center" style="padding:40px 28px 0 28px;font-family:Arial,Helvetica,sans-serif;">
+<p style="margin:0 0 10px;font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:1.4;color:#a96649;font-weight:bold;letter-spacing:3px;text-align:center;">PAGO CONFIRMADO</p>
+<h1 style="margin:0 0 14px;font-family:Arial,Helvetica,sans-serif;font-size:30px;line-height:1.2;color:#1F2D3D;text-align:center;">{% if params.first_name %}¡Gracias, {{ params.first_name }}!{% else %}¡Gracias!{% endif %} ☕</h1>
+<p style="margin:0;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.5;color:#3b3f44;text-align:center;">Recibimos el pago de tu membresía.<br>Seguís con <strong>un café por día</strong> en las cafeterías adheridas.</p>
+</td></tr><tr><td align="center" style="padding:36px 28px 0 28px;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:580px;border:1.5px solid #d9c3b3;border-radius:22px;"><tr><td style="padding:26px 22px 24px 22px;font-family:Arial,Helvetica,sans-serif;">
+<p style="margin:0 0 6px;font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:1.4;color:#a96649;font-weight:bold;letter-spacing:3px;text-align:center;">DETALLE</p><h2 style="margin:0 0 18px;font-family:Arial,Helvetica,sans-serif;font-size:22px;line-height:1.3;color:#1F2D3D;text-align:center;">Tu pago</h2><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td style="padding:6px 0;font-family:Arial,Helvetica,sans-serif;font-size:14px;color:#8a8d91;">Membresía</td><td align="right" style="padding:6px 0;font-family:Arial,Helvetica,sans-serif;font-size:15px;color:#1F2D3D;font-weight:bold;">Cafeteando</td></tr>{% if params.period %}<tr><td style="padding:6px 0;font-family:Arial,Helvetica,sans-serif;font-size:14px;color:#8a8d91;">Período</td><td align="right" style="padding:6px 0;font-family:Arial,Helvetica,sans-serif;font-size:15px;color:#1F2D3D;font-weight:bold;">{{ params.period }}</td></tr>{% endif %}{% if params.amount %}<tr><td style="padding:6px 0;font-family:Arial,Helvetica,sans-serif;font-size:14px;color:#8a8d91;">Importe</td><td align="right" style="padding:6px 0;font-family:Arial,Helvetica,sans-serif;font-size:15px;color:#1F2D3D;font-weight:bold;">${{ params.amount }}</td></tr>{% endif %}{% if params.payment_date %}<tr><td style="padding:6px 0;font-family:Arial,Helvetica,sans-serif;font-size:14px;color:#8a8d91;">Fecha de pago</td><td align="right" style="padding:6px 0;font-family:Arial,Helvetica,sans-serif;font-size:15px;color:#1F2D3D;font-weight:bold;">{{ params.payment_date }}</td></tr>{% endif %}</table>
+</td></tr></table>
+</td></tr><tr><td align="center" style="padding:32px 28px 0 28px;">
+<table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td align="center" style="border-radius:14px;background-color:#a96649;"><a href="{{ params.APP_URL }}" style="display:inline-block;padding:15px 44px;font-family:Arial,Helvetica,sans-serif;font-size:16px;font-weight:bold;color:#ffffff;text-decoration:none;border-radius:14px;">Abrir la app</a></td></tr></table>
+<p style="margin:14px 0 0;font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:1.5;color:#8a8d91;text-align:center;">¿El botón no abre? Abrí Cafeteando desde tu celular o entrá a<br><a href="{{ params.APP_URL }}" style="color:#a96649;">{{ params.APP_URL }}</a></p>
+</td></tr><tr><td align="center" style="padding:32px 28px 0 28px;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:580px;background-color:#f7efe9;border-left:4px solid #a96649;border-radius:0 16px 16px 0;"><tr><td style="padding:20px 22px;font-family:Arial,Helvetica,sans-serif;text-align:left;">
+<p style="margin:0 0 8px;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:1.4;color:#1F2D3D;font-weight:bold;">🥐 Recordá que…</p>
+<p style="margin:0;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.5;color:#3b3f44;">Tu café de la membresía se pide <strong>junto con un consumo adicional</strong>, y podés volver al mismo local hasta 4 veces por mes.</p>
+</td></tr></table>
+</td></tr><tr><td align="center" style="padding:32px 28px 36px 28px;font-family:Arial,Helvetica,sans-serif;"><p style="margin:0;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:1.5;color:#3b3f44;text-align:center;">¡Que disfrutes tu próxima pausa! ☕<br><span style="color:#a96649;font-weight:bold;">El equipo de Cafeteando</span></p></td></tr>
+<tr><td><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#f2eee6;"><tr><td align="center" style="padding:22px 20px;font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:1.6;color:#6b6f75;">
+Cada canje se hace según las <a href="https://www.somoscafeteando.com.ar/terminos" style="color:#a96649;">reglas de uso de Cafeteando</a>.<br><br>
+<strong style="color:#3b3f44;">¿Necesitás ayuda?</strong> Escribinos a <a href="mailto:contacto@somoscafeteando.com.ar" style="color:#a96649;">contacto@somoscafeteando.com.ar</a><br>
+<a href="https://www.somoscafeteando.com.ar/" style="color:#a96649;">somoscafeteando.com.ar</a> · Buenos Aires, Argentina
+</td></tr></table></td></tr>
+</table>
+</td></tr></table>
+</body></html>
