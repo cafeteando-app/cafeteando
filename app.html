@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-C5VY59E0HG"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-C5VY59E0HG');
+</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Descargá Cafeteando</title>
+<meta name="description" content="Descargá la app de Cafeteando en App Store o Google Play.">
+<meta name="theme-color" content="#2A1A12">
+<link rel="canonical" href="https://somoscafeteando.com.ar/app">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script>
+/* Manda a la tienda según el celular. En compu muestra los dos botones y el QR. */
+(function(){
+  var ua=navigator.userAgent||'', ios=/iPhone|iPad|iPod/i.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1), and=/Android/i.test(ua);
+  var url=ios?'https://apps.apple.com/ar/app/cafeteando/id6819893769':and?'https://play.google.com/store/apps/details?id=ar.com.somoscafeteando.app':null;
+  if(!url) return;
+  var src=(location.search.match(/[?&]src=([^&]+)/)||[])[1]||'directo';
+  try{ gtag('event','store_click',{store:ios?'app_store':'google_play',location:'app_page_'+src,transport_type:'beacon'}); }catch(e){}
+  setTimeout(function(){ location.replace(url); }, 150);
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&family=Red+Hat+Display:wght@700;800&display=swap" rel="stylesheet">
+<style>
+  :root { --terracota:#A96649; --terracota-oscuro:#8F513A; --crema:#FAF8F4; --espresso:#2A1A12; }
+  * { box-sizing:border-box; }
+  body { margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center; padding:32px 22px; color:var(--crema); font-family:'Poppins',Arial,sans-serif;
+         background:radial-gradient(120% 80% at 15% 0%,#8a5a43 0%,rgba(138,90,67,0) 55%),linear-gradient(160deg,#764733 0%,#4a2d20 45%,#2A1A12 100%); }
+  .card { width:100%; max-width:440px; text-align:center; }
+  .ico { width:76px; height:76px; margin:0 auto 14px; border-radius:20px; background:url(apple-touch-icon.png) center/cover; box-shadow:0 14px 30px rgba(0,0,0,.35); }
+  h1 { margin:0 0 10px; font-family:'Red Hat Display',Arial,sans-serif; font-size:2rem; font-weight:800; line-height:1.15; }
+  p { margin:0 0 22px; line-height:1.6; color:#F2E6DC; }
+  .qr { width:200px; height:200px; margin:0 auto 10px; padding:12px; background:#fff; border-radius:18px; box-shadow:0 14px 30px rgba(0,0,0,.35); }
+  .qr img { width:100%; height:100%; display:block; }
+  .small { font-size:.88rem; color:rgba(250,248,244,.72); margin:0 0 24px; }
+  .btns { display:flex; gap:12px; justify-content:center; flex-wrap:wrap; }
+  .btn { flex:1 1 180px; padding:15px 20px; border-radius:999px; font-weight:600; text-decoration:none; color:#fff; background:linear-gradient(135deg,#B9765A,var(--terracota) 55%,var(--terracota-oscuro)); box-shadow:0 14px 30px rgba(0,0,0,.35); }
+  .back { display:inline-block; margin-top:26px; color:#F6D9C3; font-size:.92rem; }
+</style>
+</head>
+<body>
+<main class="card">
+  <div class="ico" aria-hidden="true"></div>
+  <h1>Descargá Cafeteando</h1>
+  <p>Un café por día en cafeterías de especialidad y clásicas de Buenos Aires.</p>
+  <div class="qr"><img src="img/qr-app.svg" alt="Código QR para descargar la app"></div>
+  <p class="small">Escaneá el código con la cámara de tu celular.</p>
+  <div class="btns">
+    <a class="btn" href="https://apps.apple.com/ar/app/cafeteando/id6819893769" data-store="app_store">App Store</a>
+    <a class="btn" href="https://play.google.com/store/apps/details?id=ar.com.somoscafeteando.app" data-store="google_play">Google Play</a>
+  </div>
+  <a class="back" href="/">Conocé más en somoscafeteando.com.ar</a>
+</main>
+<script>
+document.querySelectorAll('[data-store]').forEach(function(a){a.addEventListener('click',function(){try{gtag('event','store_click',{store:a.dataset.store,location:'app_page_compu',transport_type:'beacon'});}catch(e){}});});
+</script>
+</body>
+</html>
