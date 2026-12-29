@@ -64,12 +64,12 @@ h1 em{font-style:italic;color:#E3A784}
   // Pago único: Mercado Pago vuelve acá siempre, también si el pago se rechazó o la persona se arrepintió, y lo dice
   // en la dirección (status / collection_status). La suscripción mensual vuelve sin ese dato: queda el texto de siempre.
   var q = new URLSearchParams(location.search);
-  var estado = q.has('status') || q.has('collection_status') ? (q.get('status') || q.get('collection_status') || 'null') : '';
+  var estado = q.has('preapproval_id') ? '' : q.has('status') || q.has('collection_status') ? (q.get('status') || q.get('collection_status') || 'null') : '';
   var poner = function (id, html) { document.getElementById(id).innerHTML = html; };
   if (estado === 'approved') {
     poner('t2', 'Tu pago está <em>confirmado</em>');
-    poner('lead', 'Ya podés ver tu plan en la app y seguir cafeteando.');
-    poner('small', 'Si el botón no abre la app, abrila desde tu celular. Tu plan puede tardar unos segundos en aparecer.');
+    poner('lead', 'Volvé a la app: en unos segundos vas a ver tu plan ahí.');
+    poner('small', 'Si el botón no abre la app, abrila desde tu celular. Si tu plan no aparece en unos minutos, escribinos.');
   } else if (estado === 'pending' || estado === 'in_process') {
     poner('t1', 'Ya casi');
     poner('t2', 'Estamos <em>confirmando</em> tu pago');
