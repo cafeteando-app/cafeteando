@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-C5VY59E0HG"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-C5VY59E0HG');
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arrepentimiento y baja — Cafeteando®</title>
+<meta name="description" content="Pedí la devolución de tu compra o la baja de tu membresía de Cafeteando.">
+<meta name="theme-color" content="#2A1A12">
+<link rel="canonical" href="https://somoscafeteando.com.ar/arrepentimiento">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&family=Red+Hat+Display:wght@700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#FAF8F4;color:#2A1A12;font-family:'Poppins',sans-serif;line-height:1.6;font-size:16px}
+header{background:#2A1A12;padding:16px 24px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header a{color:#FAF8F4;text-decoration:none;font-weight:500;font-size:.95rem}header .brand{font-family:'Red Hat Display',sans-serif;font-weight:800;font-size:1.25rem}header .back{color:#CBA392}
+main{max-width:560px;margin:0 auto;padding:44px 24px 72px}
+h1{font-family:'Red Hat Display',sans-serif;color:#764733;font-size:2rem;margin:0 0 8px;line-height:1.2}
+.sub{color:#5A4A40;margin:0 0 26px}a{color:#8F513A}
+fieldset{border:0;margin:0 0 20px;padding:0;display:grid;gap:10px}
+.op{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1.5px solid #E5DACB;border-radius:14px;padding:14px 16px;cursor:pointer}
+.op:has(input:checked){border-color:#A96649;box-shadow:0 0 0 1px #A96649}
+.op input{margin:5px 0 0;accent-color:#A96649;width:18px;height:18px;flex:none}
+.op b{display:block;font-weight:600}.op span span{font-size:.9rem;color:#5A4A40}
+label.c{display:block;font-weight:500;font-size:.95rem;margin:0 0 16px}
+label.c i{font-style:normal;font-weight:400;color:#6F5F55}
+.c input,.c textarea{display:block;width:100%;margin-top:6px;padding:13px 14px;border:1.5px solid #CDBFAE;border-radius:12px;background:#fff;font:400 1rem 'Poppins',sans-serif;color:#2A1A12}
+.c textarea{min-height:92px;resize:vertical}
+input:focus-visible,textarea:focus-visible,button:focus-visible,.op:focus-within{outline:2px solid #A96649;outline-offset:2px}
+.b{width:100%;padding:16px 24px;border:0;border-radius:999px;background:#A96649;color:#fff;font:600 1.05rem 'Poppins',sans-serif;cursor:pointer}
+.b[disabled]{opacity:.6;cursor:default}
+.err{color:#9C2F1F;font-size:.95rem;margin:0 0 14px}.err:empty{display:none}
+.nota{font-size:.88rem;color:#5A4A40;margin:18px 0 0}
+.hp{position:absolute;left:-9999px}
+.ok{background:#fff;border:1.5px solid #CBA392;border-radius:16px;padding:26px 24px}
+.ok h2{font-family:'Red Hat Display',sans-serif;color:#764733;font-size:1.45rem;margin:0 0 8px}
+.num{font-family:'Red Hat Display',sans-serif;font-weight:800;font-size:1.7rem;color:#A96649;margin:4px 0 14px;letter-spacing:.02em}
+[hidden]{display:none!important}
+footer{border-top:1px solid #E5DACB;padding:24px;text-align:center;color:#6F5F55;font-size:.85rem}
+</style>
+</head>
+<body>
+<header><a class="brand" href="/">Cafeteando®</a><a class="back" href="/">← Volver al sitio</a></header>
+<main>
+<div id="pedir">
+<h1>¿Qué necesitás?</h1>
+<p class="sub">Completá tus datos y te damos un número de trámite en el momento.</p>
+<form id="f" novalidate>
+<fieldset aria-label="Tipo de solicitud">
+<label class="op"><input type="radio" name="tipo" value="arrepentimiento" checked><span><b>Me arrepentí de la compra</b><span>Tenés 10 días corridos desde la compra para solicitar la devolución, siempre que no hayas realizado ningún canje.</span></span></label>
+<label class="op"><input type="radio" name="tipo" value="baja"><span><b>Quiero dar de baja mi membresía</b><span>No se te vuelve a cobrar, y seguís teniendo acceso hasta el final del período que ya pagaste.</span></span></label>
+</fieldset>
+<label class="c">Nombre y apellido<input name="nombre" autocomplete="name" maxlength="80" required></label>
+<label class="c">Email de tu cuenta de Cafeteando<input name="email" type="email" autocomplete="email" maxlength="120" required></label>
+<label class="c">¿Querés contarnos algo más? <i>(opcional)</i><textarea name="mensaje" maxlength="500"></textarea></label>
+<div class="hp" aria-hidden="true"><label>Sitio web<input name="website" tabindex="-1" autocomplete="off"></label></div>
+<p class="err" id="e" role="alert"></p>
+<button class="b" type="submit">Enviar solicitud</button>
+</form>
+<p class="nota" id="nota"></p>
+</div>
+<div class="ok" id="listo" hidden tabindex="-1">
+<h2>Recibimos tu solicitud</h2>
+<p style="margin:0">Tu número de trámite es</p>
+<p class="num" id="num"></p>
+<p style="margin:0">También te lo mandamos por mail. Te vamos a responder ahí mismo para avisarte cuando esté resuelto.</p>
+</div>
+</main>
+<footer>© 2026 Cafeteando® · <a href="mailto:contacto@somoscafeteando.com.ar">contacto@somoscafeteando.com.ar</a></footer>
+<script>
+(function(){
+  var f=document.getElementById('f'),e=document.getElementById('e'),nota=document.getElementById('nota');
+  var NOTAS={arrepentimiento:'El dinero vuelve al mismo medio de pago que usaste.',baja:'Si tenés la app a mano, también podés hacerlo al instante desde Perfil → Mi membresía → Cancelar membresía.'};
+  if(new URLSearchParams(location.search).get('tipo')==='baja')f.tipo.value='baja';
+  function pinta(){nota.textContent=NOTAS[f.tipo.value]}
+  f.addEventListener('change',pinta);pinta();
+  f.addEventListener('submit',function(ev){
+    ev.preventDefault();e.textContent='';
+    var n=f.nombre.value.trim(),m=f.email.value.trim();
+    if(!n){e.textContent='Escribí tu nombre y apellido.';f.nombre.focus();return}
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m)){e.textContent='Revisá el email: parece incompleto.';f.email.focus();return}
+    var b=f.querySelector('button');b.disabled=true;b.textContent='Enviando…';
+    fetch('https://srovshfeycyazubjbmzk.supabase.co/functions/v1/solicitud-consumidor',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({tipo:f.tipo.value,nombre:n,email:m,mensaje:f.mensaje.value.trim(),website:f.website.value})})
+    .then(function(r){return r.json().then(function(d){if(!r.ok||!d.numero)throw 0;return d})})
+    .then(function(d){document.getElementById('num').textContent=d.numero;document.getElementById('pedir').hidden=true;var l=document.getElementById('listo');l.hidden=false;l.focus();window.scrollTo(0,0)})
+    .catch(function(){b.disabled=false;b.textContent='Enviar solicitud';e.textContent='No pudimos enviar tu solicitud. Probá de nuevo o escribinos a contacto@somoscafeteando.com.ar.'});
+  });
+})();
+</script>
+</body>
+</html>
